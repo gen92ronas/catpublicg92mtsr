@@ -1,1 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Aplikasi Generasi 92 RONAS">
+  <title>GENERASI 92 RONAS</title>
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/azonix">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOADING SCREEN: TAHAP 1 (LOGO DRAW 92 SAJA) -> TAHAP 2 (LOADING 0-100% 3 DETIK) -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-logo" id="loaderLogoBox">
+        <svg class="logo-draw" viewBox="0 0 120 90" aria-label="92">
+          <text x="50%" y="72%" text-anchor="middle" pathLength="100">92</text>
+        </svg>
+      </div>
+
+      <div id="loaderProgressWrap" class="loader-progress-wrap">
+        <h1>GENERASI <span>92</span></h1>
+        <p>RONAS DIGITAL APPLICATION</p>
+
+        <div class="loader-track">
+          <div id="loaderProgress"></div>
+        </div>
+
+        <div class="loader-info">
+          <span id="loaderText">MEMUAT APLIKASI...</span>
+          <strong id="loaderPercent">0%</strong>
+        </div>
+
+        <button id="skipLoading" type="button">LEWATI</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sidebarOverlay"></div>
+
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar glass">
+      <div class="sidebar-brand">
+        <div class="brand-logo">92</div>
+        <div>
+          <h2>GENERASI 92</h2>
+          <span>RONAS APPLICATION</span>
+        </div>
+        <button id="closeSidebar" class="icon-button close-sidebar" aria-label="Tutup menu">x</button>
+      </div>
+
+      <div class="sidebar-label">MENU UTAMA</div>
+
+      <nav class="navigation">
+        <button class="nav-item active" data-page="home">
+          <span class="nav-icon">01</span>
+          <span>Beranda</span>
+        </button>
+
+        <button class="nav-item" data-page="chat">
+          <span class="nav-icon">CH</span>
+          <span>Chat Komunitas</span>
+        </button>
+
+        <button class="nav-item" data-page="downloader">
+          <span class="nav-icon">DL</span>
+          <span>Downloader</span>
+        </button>
+
+        <button class="nav-item" data-page="downloads">
+          <span class="nav-icon">AP</span>
+          <span>Download Aplikasi</span>
+        </button>
+
+        <button class="nav-item" data-page="game">
+          <span class="nav-icon">GM</span>
+          <span>Game Center</span>
+        </button>
+
+        <button class="nav-item" data-page="music">
+          <span class="nav-icon">AU</span>
+          <span>Musik</span>
+        </button>
+
+        <button class="nav-item" data-page="missions">
+          <span class="nav-icon">MS</span>
+          <span>Misi &amp; Hadiah</span>
+        </button>
+
+        <button class="nav-item" data-page="request">
+          <span class="nav-icon">RQ</span>
+          <span>Request</span>
+        </button>
+
+        <button class="nav-item" data-page="achievements">
+          <span class="nav-icon">PR</span>
+          <span>Prestasi</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-label">KOLEKSI</div>
+
+      <nav class="navigation">
+        <button class="nav-item" data-page="preset">
+          <span class="nav-icon">PS</span>
+          <span>Preset Alight Motion</span>
+        </button>
+
+        <button class="nav-item" data-page="alightmotion">
+          <span class="nav-icon">AM</span>
+          <span>Alight Motion Premium</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-label">LAINNYA</div>
+
+      <nav class="navigation">
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">ST</span>
+          <span>Pengaturan</span>
+        </button>
+
+        <button class="nav-item" data-page="about">
+          <span class="nav-icon">IN</span>
+          <span>Tentang Aplikasi</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-version">RONAS V2.0.0</div>
+        <span>Developed by M. Nizar Ali</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOPBAR -->
+      <header class="topbar glass">
+        <div class="topbar-left">
+          <button id="openSidebar" class="icon-button" aria-label="Buka menu">MENU</button>
+          <div>
+            <strong>GENERASI 92 RONAS</strong>
+            <span id="breadcrumb">Beranda</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="toggleGreetingVoice" class="icon-button" type="button" aria-label="Suara ucapan" title="Suara ucapan: OFF">MUTE</button>
+          <div class="online-indicator">
+            <span></span>
+            ONLINE
+          </div>
+          <div class="topbar-version">V2.0.0</div>
+        </div>
+      </header>
+
+      <!-- HOME -->
+      <section id="page-home" class="page active">
+        <div class="welcome-section">
+          <div>
+            <span class="eyebrow">WELCOME TO</span>
+            <h1>GENERASI <span>92</span></h1>
+            <p>Satu generasi, satu cerita, satu kenangan.</p>
+          </div>
+
+          <div class="clock-card glass">
+            <div id="realtimeClock">00:00:00</div>
+            <div id="realtimeDate">Memuat tanggal...</div>
+          </div>
+        </div>
+
+        <div class="ryzen-welcome glass">
+          <div class="ryzen-welcome-icon">
+            <svg class="bot-svg-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <line class="bot-antenna-stem" x1="32" y1="6" x2="32" y2="16" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+              <circle class="bot-antenna-tip" cx="32" cy="6" r="4" fill="#ffffff"/>
+              <rect x="7" y="25" width="7" height="18" rx="3.5" fill="#ffffff"/>
+              <rect x="50" y="25" width="7" height="18" rx="3.5" fill="#ffffff"/>
+              <rect x="13" y="16" width="38" height="33" rx="13" fill="#181818" stroke="#ffffff" stroke-width="2.6"/>
+              <g class="bot-face">
+                <ellipse class="bot-eye bot-eye-left" cx="25" cy="31" rx="3.4" ry="4.2" fill="#ffffff"/>
+                <ellipse class="bot-eye bot-eye-right" cx="39" cy="31" rx="3.4" ry="4.2" fill="#ffffff"/>
+                <path class="bot-mouth" d="M25 39 Q32 44 39 39" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ryzen-welcome-content">
+            <span class="eyebrow">RYZEN BOT ASSISTANT</span>
+            <h2 id="ryzenGreeting">Selamat malam</h2>
+            <p id="ryzenGreetingDescription">
+              Selamat datang di GENERASI 92 RONAS.
+            </p>
+
+            <button class="text-button" data-go="bot">
+              BICARA DENGAN RYZEN BOT -&gt;
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-banner glass">
+          <img
+            class="hero-banner-img"
+            src="https://instasize.com/api/image/cefb959c7fe17423e603dabb20f140deaac18e4fa16925561685c3a3b68f802a.jpeg"
+            alt="Banner Generasi 92 RONAS"
+            loading="lazy"
+          >
+
+          <div class="hero-content">
+            <span class="hero-tag">OFFICIAL DIGITAL PLATFORM</span>
+            <h2>WELCOME TO<br>RONAS DIGITAL</h2>
+            <p>
+              Platform digital Generasi 92 untuk informasi,
+              hiburan, permainan, dan aktivitas bersama.
+            </p>
+            <button class="primary-button" data-go="about">
+              JELAJAHI APLIKASI
+              <span>-&gt;</span>
+            </button>
+          </div>
+
+          <div class="hero-decoration">
+            <div class="hero-circle in-app-logo-slot">92</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">INFORMASI GENERASI</span>
+            <h2>Statistik Siswa</h2>
+          </div>
+          <span class="subtle-text">TAHUN 2026</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card glass">
+            <span class="stat-label">TOTAL SISWA</span>
+            <strong>105</strong>
+            <span class="stat-description">Seluruh kelas</span>
+          </article>
+
+          <article class="stat-card glass">
+            <span class="stat-label">KELAS REGULER</span>
+            <strong>3</strong>
+            <span class="stat-description">Kelas 8A - 8C</span>
+          </article>
+
+          <article class="stat-card glass">
+            <span class="stat-label">KELAS TAHFIDZ</span>
+            <strong>1</strong>
+            <span class="stat-description">Kelas 8D</span>
+          </article>
+
+          <article class="stat-card glass">
+            <span class="stat-label">TOTAL KELAS</span>
+            <strong>4</strong>
+            <span class="stat-description">Generasi 92</span>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">DATA AKADEMIK</span>
+            <h2>Daftar Kelas</h2>
+          </div>
+        </div>
+
+        <div class="class-grid">
+          <button class="class-card glass" data-class="A">
+            <span class="class-number">01</span>
+            <strong>8A</strong>
+            <span>32 Siswa</span>
+            <small>Lihat daftar siswa -&gt;</small>
+          </button>
+
+          <button class="class-card glass" data-class="B">
+            <span class="class-number">02</span>
+            <strong>8B</strong>
+            <span>28 Siswa</span>
+            <small>Lihat daftar siswa -&gt;</small>
+          </button>
+
+          <button class="class-card glass" data-class="C">
+            <span class="class-number">03</span>
+            <strong>8C</strong>
+            <span>29 Siswa</span>
+            <small>Lihat daftar siswa -&gt;</small>
+          </button>
+
+          <button class="class-card glass" data-class="D">
+            <span class="class-number">04</span>
+            <strong>8D</strong>
+            <span>16 Siswa</span>
+            <small>TAHFIDZ · Lihat daftar -&gt;</small>
+          </button>
+        </div>
+
+        <div id="studentSection" class="student-section glass hidden">
+          <div class="student-header">
+            <div>
+              <span class="eyebrow">DATA SISWA</span>
+              <h2 id="studentTitle">KELAS 8A</h2>
+            </div>
+            <button id="closeStudents" class="icon-button" aria-label="Tutup daftar">x</button>
+          </div>
+
+          <div id="studentList" class="student-list"></div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">INFORMASI</span>
+            <h2>Informasi Aplikasi</h2>
+          </div>
+        </div>
+
+        <div class="info-card glass">
+          <div class="info-logo">92</div>
+          <div>
+            <h3>GENERASI 92 RONAS</h3>
+            <p>Versi 2.0.0 · Coming Soon</p>
+            <p>Developer: M. Nizar Ali</p>
+            <p>Rencana rilis: 25 Desember 2026</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMUNITY CHAT -->
+      <section id="page-chat" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">COMMUNITY ROOM</span>
+          <h1>Chat Generasi 92</h1>
+          <p>Ruang ngobrol bareng sesama anggota Generasi 92 RONAS.</p>
+        </div>
+
+        <div id="chatAuthGate" class="form-card glass">
+          <span class="eyebrow">AKSES RUANG CHAT</span>
+          <h2 id="chatAuthTitle">Masuk Akun</h2>
+          <p id="chatAuthSubtitle" style="margin-top:4px;opacity:.8;font-size:13px;">
+            Login atau daftar dulu untuk mulai mengirim pesan.
+          </p>
+
+          <div class="app-store-categories" style="margin:14px 0;">
+            <button id="chatTabLogin" class="store-category active" type="button">Login</button>
+            <button id="chatTabRegister" class="store-category" type="button">Register</button>
+          </div>
+
+          <form id="chatAuthForm">
+            <div id="chatUsernameWrap" class="hidden">
+              <label for="chatUsername">USERNAME</label>
+              <input id="chatUsername" type="text" placeholder="contoh: ryzen_dev" autocomplete="username">
+            </div>
+
+            <label id="chatIdentifierLabel" for="chatIdentifier">USERNAME ATAU EMAIL</label>
+            <input id="chatIdentifier" type="text" placeholder="nama@domain.com atau username" required autocomplete="email">
+
+            <label for="chatPassword">KATA SANDI</label>
+            <input id="chatPassword" type="password" placeholder="Minimal 6 karakter" minlength="6" required autocomplete="current-password">
+
+            <div id="chatForgotRow" style="display:flex;justify-content:flex-end;margin:6px 0 14px;">
+              <button
+                id="chatForgotBtn"
+                type="button"
+                style="background:none;border:0;padding:0;color:#60a5fa;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px;"
+              >
+                Lupa kata sandi?
+              </button>
+            </div>
+
+            <button id="chatAuthSubmit" class="primary-button full-button" type="submit">MASUK</button>
+          </form>
+
+          <div id="chatAuthFeedback" class="message-box hidden"></div>
+        </div>
+
+        <div id="chatRoomWrap" class="bot-chat-container glass hidden">
+          <div class="bot-chat-header">
+            <div class="bot-avatar" style="font-weight:700;">92</div>
+            <div class="bot-header-info">
+              <h2>Room Generasi 92</h2>
+              <span><i class="bot-online-dot"></i>Masuk sebagai <strong id="chatActiveUser">@user</strong></span>
+            </div>
+            <button id="chatLogoutBtn" class="secondary-button" type="button" style="margin-left:auto;padding:6px 12px;font-size:12px;">
+              KELUAR
+            </button>
+          </div>
+
+          <div id="chatMessages" class="bot-chat-messages" style="min-height:300px;max-height:55vh;overflow-y:auto;"></div>
+
+          <form id="chatSendForm" style="display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.12);">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="Tulis pesan..."
+              autocomplete="off"
+              required
+              style="flex:1;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff;"
+            >
+            <button class="primary-button" type="submit">KIRIM</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TIKTOK DOWNLOADER -->
+      <section id="page-downloader" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">MEDIA DOWNLOADER</span>
+          <h1>TikTok Downloader</h1>
+          <p>Download dan preview media TikTok dengan mudah.</p>
+        </div>
+
+        <div class="downloader-card glass">
+          <label for="downloadUrl">TAUTAN TIKTOK</label>
+          <div class="download-input-wrap">
+            <input id="downloadUrl" type="url" placeholder="Tempel tautan TikTok di sini..." autocomplete="url">
+          </div>
+
+          <div class="format-title">PILIH FORMAT</div>
+          <div class="download-format">
+            <label class="format-option">
+              <input type="radio" name="downloadFormat" value="mp4" checked>
+              <span class="format-card">
+                <span class="format-icon">MP4</span>
+                <strong>MP4</strong>
+                <small>Video</small>
+                <span class="format-check">OK</span>
+              </span>
+            </label>
+
+            <label class="format-option">
+              <input type="radio" name="downloadFormat" value="mp3">
+              <span class="format-card">
+                <span class="format-icon">MP3</span>
+                <strong>MP3</strong>
+                <small>Audio</small>
+                <span class="format-check">OK</span>
+              </span>
+            </label>
+          </div>
+
+          <button id="downloadButton" class="primary-button full-button" type="button">DOWNLOAD</button>
+          <div id="downloadMessage" class="message-box hidden"></div>
+        </div>
+
+        <div id="downloadPreview" class="download-preview glass hidden">
+          <div class="preview-heading">
+            <div>
+              <span class="eyebrow">PREVIEW</span>
+              <h3 id="previewTitle">Hasil Media</h3>
+            </div>
+          </div>
+
+          <div id="videoInformation" class="video-information hidden">
+            <div class="video-author">
+              <img id="videoAuthorAvatar" class="video-author-avatar" src="" alt="Avatar kreator">
+              <div class="video-author-details">
+                <strong id="videoAuthorName">Nama Kreator</strong>
+                <small id="videoAuthorUsername">@username</small>
+              </div>
+            </div>
+            <p id="videoDescription" class="video-description"></p>
+            <div class="video-metadata">
+              <span id="videoDuration">Durasi: -</span>
+              <span id="videoResolution">Resolusi: -</span>
+            </div>
+          </div>
+
+          <div id="previewMediaContainer" class="preview-media-container">
+            <video id="previewVideo" controls playsinline preload="metadata" class="preview-media hidden"></video>
+            <audio id="previewAudio" controls preload="metadata" class="preview-media hidden"></audio>
+          </div>
+
+          <a id="saveDownload" class="download-save" href="#" target="_blank" rel="noopener noreferrer" download>SIMPAN FILE</a>
+        </div>
+
+        <div class="section-heading history-heading">
+          <div>
+            <span class="eyebrow">ACTIVITY</span>
+            <h2>Riwayat Downloader</h2>
+          </div>
+          <button type="button" id="clearDownloadHistory" class="history-clear-button">HAPUS SEMUA</button>
+        </div>
+
+        <div id="downloadHistory" class="download-history glass"></div>
+      </section>
+
+      <!-- DOWNLOAD APLIKASI -->
+      <section id="page-downloads" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">APPLICATION STORE</span>
+          <h1>Download Aplikasi</h1>
+          <p>Temukan aplikasi, pelajari cara penggunaannya, dan unduh melalui tautan yang tersedia.</p>
+        </div>
+
+        <div class="app-store-search glass">
+          <span class="search-icon">FIND</span>
+          <input id="appStoreSearch" type="search" placeholder="Cari aplikasi...">
+        </div>
+
+        <div class="app-store-categories">
+          <button class="store-category active" data-category="all">Semua</button>
+          <button class="store-category" data-category="game">Game</button>
+          <button class="store-category" data-category="music">Musik</button>
+          <button class="store-category" data-category="tools">Tools</button>
+        </div>
+
+        <div class="app-store-list">
+          <article class="store-app-card glass" data-app="free fire old chrono" data-category="game">
+            <div class="store-app-icon freefire-icon">FF</div>
+            <div class="store-app-info">
+              <h3>Free Fire Old Chrono</h3>
+              <p>Chrono Projects</p>
+              <span>Game Battle Royale</span>
+            </div>
+            <button class="store-detail-button" data-app-detail="freefire">DETAIL</button>
+          </article>
+
+          <article class="store-app-card glass" data-app="auvalys music" data-category="music">
+            <div class="store-app-icon auvalys-icon">AV</div>
+            <div class="store-app-info">
+              <h3>Auvalys v5.0.5</h3>
+              <p>Auvalys Music</p>
+              <span>Aplikasi pemutar musik</span>
+            </div>
+            <button class="store-detail-button" data-app-detail="auvalys">DETAIL</button>
+          </article>
+
+          <article class="store-app-card glass" data-app="aplikasi lainnya coming soon" data-category="tools">
+            <div class="store-app-icon other-app-icon in-app-logo-slot">92</div>
+            <div class="store-app-info">
+              <h3>Aplikasi Lainnya</h3>
+              <p>RONAS COLLECTION</p>
+              <span>Coming Soon</span>
+            </div>
+            <button class="store-detail-button" data-app-detail="comingsoon">DETAIL</button>
+          </article>
+        </div>
+
+        <div id="appStoreDetail" class="app-store-detail glass hidden">
+          <div class="store-detail-header">
+            <div>
+              <span class="eyebrow">APPLICATION DETAIL</span>
+              <h2 id="storeDetailTitle">Nama Aplikasi</h2>
+            </div>
+            <button id="closeAppStoreDetail" class="icon-button" aria-label="Tutup detail">x</button>
+          </div>
+
+          <div class="store-detail-main">
+            <div id="storeDetailIcon" class="store-app-icon detail-app-icon">92</div>
+            <div>
+              <p id="storeDetailDeveloper">Developer</p>
+              <p id="storeDetailCategory">Kategori</p>
+              <span id="storeDetailStatus">Status</span>
+            </div>
+          </div>
+
+          <div class="store-detail-description">
+            <h3>Tentang Aplikasi</h3>
+            <p id="storeDetailDescription">Informasi aplikasi akan ditampilkan di sini.</p>
+          </div>
+
+          <div class="store-tutorial">
+            <h3>Tutorial Pemasangan</h3>
+            <div id="storeTutorialContent">
+              <p>Pilih aplikasi untuk melihat panduan penggunaan.</p>
+            </div>
+          </div>
+
+          <div class="store-download-area">
+            <a id="storeDownloadButton" class="primary-button full-button" href="#" target="_blank" rel="noopener noreferrer">DOWNLOAD APLIKASI</a>
+            <div id="storeExtraLinks" class="store-extra-links"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME CENTER -->
+      <section id="page-game" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">ENTERTAINMENT CENTER</span>
+          <h1>Game Center</h1>
+          <p>Pilih permainan dan nikmati waktu luangmu.</p>
+        </div>
+
+        <div class="game-grid">
+          <button class="game-card glass" data-game="chess">
+            <div class="game-art chess-art">CHESS</div>
+            <h3>Catur</h3>
+            <p>Strategi dan konsentrasi.</p>
+            <span>OPEN GAME -&gt;</span>
+          </button>
+
+          <button class="game-card glass" data-game="tictactoe">
+            <div class="game-art tic-art">X / O</div>
+            <h3>TicTacToe</h3>
+            <p>Permainan strategi sederhana.</p>
+            <span>OPEN GAME -&gt;</span>
+          </button>
+
+          <button class="game-card glass" data-game="pacman">
+            <div class="game-art pac-art">PACMAN</div>
+            <h3>Pacman</h3>
+            <p>Petualangan labirin.</p>
+            <span>OPEN GAME -&gt;</span>
+          </button>
+
+          <button class="game-card glass" data-game="bomb">
+            <div class="game-art bomb-art">BOM</div>
+            <h3>Bom</h3>
+            <p>Game tantangan dan ketepatan.</p>
+            <span>OPEN GAME -&gt;</span>
+          </button>
+
+          <button class="game-card glass" data-game="blockblast">
+            <div class="game-art block-art">BLOCK</div>
+            <h3>Block Blast</h3>
+            <p>Susun balok dan raih skor.</p>
+            <span>OPEN GAME -&gt;</span>
+          </button>
+        </div>
+
+        <div id="gameArea" class="game-area glass hidden">
+          <div class="game-area-header">
+            <div>
+              <span class="eyebrow">GAME SESSION</span>
+              <h2 id="gameTitle">Permainan</h2>
+            </div>
+            <button id="closeGame" class="icon-button" aria-label="Tutup permainan">x</button>
+          </div>
+          <div id="gameContent"></div>
+        </div>
+      </section>
+
+      <!-- MUSIC -->
+      <section id="page-music" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">AUDIO EXPERIENCE</span>
+          <h1>Music Player</h1>
+          <p>Koleksi 40 slot musik Generasi 92 RONAS.</p>
+        </div>
+
+        <div class="music-player glass">
+          <div class="album-art in-app-logo-slot" id="albumArt"><span>92</span></div>
+          <div class="music-visualizer" id="musicVisualizer">
+            <i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="now-playing">
+            <span class="eyebrow">NOW PLAYING</span>
+            <h2 id="songTitle">Pilih Lagu</h2>
+            <p id="songArtist">GENERASI 92 RONAS</p>
+          </div>
+          <audio id="audioPlayer" preload="metadata"></audio>
+          <div class="music-progress">
+            <span id="currentTime">00:00</span>
+            <input id="musicSeek" type="range" min="0" max="100" value="0">
+            <span id="duration">00:00</span>
+          </div>
+          <div class="music-controls">
+            <button id="prevSong" class="music-control" aria-label="Lagu sebelumnya">PREV</button>
+            <button id="playSong" class="play-control" aria-label="Putar atau jeda">PLAY</button>
+            <button id="nextSong" class="music-control" aria-label="Lagu berikutnya">NEXT</button>
+          </div>
+          <div id="musicExternalWrap" class="hidden" style="margin-top:14px;">
+            <a id="musicExternalLink" class="secondary-button" href="#" target="_blank" rel="noopener noreferrer">BUKA LINK AUDIO</a>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR COLLECTION</span>
+            <h2>Daftar Lagu (40)</h2>
+          </div>
+        </div>
+        <div id="musicList" class="music-list glass"></div>
+      </section>
+
+      <!-- MISSIONS -->
+      <section id="page-missions" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">CHALLENGE CENTER</span>
+          <h1>Misi &amp; Hadiah</h1>
+          <p>Selesaikan tantangan untuk mengajukan hadiah.</p>
+        </div>
+        <div class="mission-warning glass">
+          <strong>INFORMASI MISI</strong>
+          <p>Progres pada perangkat ini hanya simulasi lokal. Penyelesaian dan hadiah harus diperiksa oleh admin sebelum dinyatakan sah.</p>
+        </div>
+        <div id="missionList" class="mission-list"></div>
+      </section>
+
+      <!-- REQUEST -->
+      <section id="page-request" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">COMMUNITY</span>
+          <h1>Request</h1>
+          <p>Kirim ide, saran, atau permintaan untuk aplikasi.</p>
+        </div>
+        <form id="requestForm" class="form-card glass">
+          <label for="requestName">NAMA</label>
+          <input id="requestName" type="text" placeholder="Masukkan nama" required>
+          <label for="requestCategory">KATEGORI</label>
+          <select id="requestCategory" required>
+            <option value="">Pilih kategori</option>
+            <option value="Fitur">Permintaan fitur</option>
+            <option value="Game">Permintaan game</option>
+            <option value="Musik">Permintaan musik</option>
+            <option value="Laporan">Laporan masalah</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+          <label for="requestMessage">PESAN</label>
+          <textarea id="requestMessage" rows="5" placeholder="Tulis permintaanmu..." required></textarea>
+          <button class="primary-button full-button" type="submit">KIRIM REQUEST <span>-&gt;</span></button>
+          <div id="requestFeedback" class="message-box hidden"></div>
+        </form>
+      </section>
+
+      <!-- ACHIEVEMENTS (SEMENTARA 1 FOTO) -->
+      <section id="page-achievements" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">MEMORY GALLERY</span>
+          <h1>Prestasi</h1>
+          <p>Galeri kenangan kemenangan lomba yang pernah diikuti Generasi 92 RONAS.</p>
+        </div>
+
+        <div class="achievement-summary glass">
+          <span class="eyebrow">TOTAL PENCAPAIAN</span>
+          <strong id="achievementCount">14</strong>
+          <p>Dokumentasi lomba dan catatan prestasi generasi.</p>
+        </div>
+
+        <div id="trophyGallery" class="trophy-gallery single-photo"></div>
+        <div id="achievementList" class="achievement-list"></div>
+      </section>
+
+      <!-- PRESET ALIGHT MOTION -->
+      <section id="page-preset" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">CREATIVE COLLECTION</span>
+          <h1>Preset Alight Motion</h1>
+          <p>Koleksi preset editing resmi untuk Generasi 92 RONAS.</p>
+        </div>
+
+        <article class="preset-card glass">
+          <div class="preset-card-header">
+            <div class="preset-badge-logo">AM</div>
+            <div>
+              <span class="eyebrow">PRESET #01</span>
+              <h2>RONAS Edit Pack</h2>
+              <p>Tersedia versi 5MB &amp; XML siap pakai di Alight Motion.</p>
+            </div>
+            <span class="preset-live-pill">TERSEDIA</span>
+          </div>
+
+          <div class="preset-preview-box">
+            <span class="eyebrow">CONTOH HASIL</span>
+            <p>Lihat contoh video sebelum mengunduh preset.</p>
+            <a class="secondary-button full-button" href="https://filetourl.org/f/mbLELg4K" target="_blank" rel="noopener noreferrer">LIHAT CONTOH PRESET</a>
+          </div>
+
+          <div class="preset-actions">
+            <a class="primary-button full-button" href="https://alightcreative.com/am/share/u/7beUbH45TeWKZg58i4ChhToC2WG3/p/HiYlfpIAwB-65cbf9ff57f99009" target="_blank" rel="noopener noreferrer">IMPORT PRESET 5MB -&gt;</a>
+            <a class="secondary-button full-button" href="https://drive.google.com/file/d/17teGKk1D3ltHldPXb-Uw7VsotWNWDBoI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">DOWNLOAD PRESET XML</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ALIGHT MOTION PREMIUM -->
+      <section id="page-alightmotion" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">PREMIUM APPLICATION</span>
+          <h1>Alight Motion Premium</h1>
+          <p>Informasi layanan Alight Motion Premium.</p>
+        </div>
+        <div class="am-premium-card glass">
+          <div class="am-premium-logo">AM</div>
+          <span class="eyebrow">RONAS DIGITAL SERVICE</span>
+          <h2>ALIGHT MOTION</h2>
+          <div class="am-premium-status">COMING SOON</div>
+          <p>Fitur Alight Motion Premium sedang dalam tahap pengembangan. Nantikan pembaruan selanjutnya.</p>
+          <div class="am-premium-version">GENERASI 92 RONAS</div>
+        </div>
+      </section>
+
+      <!-- RYZEN BOT CHAT -->
+      <section id="page-bot" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">RONAS DIGITAL ASSISTANT</span>
+          <h1>Ryzen Bot</h1>
+          <p>Asisten bantuan untuk penggunaan Aplikasi Generasi 92 RONAS.</p>
+        </div>
+
+        <div class="bot-chat-container glass">
+          <div class="bot-chat-header">
+            <div class="bot-avatar">
+              <svg class="bot-svg-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <line class="bot-antenna-stem" x1="32" y1="6" x2="32" y2="16" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                <circle class="bot-antenna-tip" cx="32" cy="6" r="4" fill="#ffffff"/>
+                <rect x="7" y="25" width="7" height="18" rx="3.5" fill="#ffffff"/>
+                <rect x="50" y="25" width="7" height="18" rx="3.5" fill="#ffffff"/>
+                <rect x="13" y="16" width="38" height="33" rx="13" fill="#181818" stroke="#ffffff" stroke-width="2.6"/>
+                <g class="bot-face">
+                  <ellipse class="bot-eye bot-eye-left" cx="25" cy="31" rx="3.4" ry="4.2" fill="#ffffff"/>
+                  <ellipse class="bot-eye bot-eye-right" cx="39" cy="31" rx="3.4" ry="4.2" fill="#ffffff"/>
+                  <path class="bot-mouth" d="M25 39 Q32 44 39 39" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="bot-header-info">
+              <h2>Ryzen Bot</h2>
+              <span><i class="bot-online-dot"></i>Assistant Online</span>
+            </div>
+          </div>
+
+          <div id="botChatMessages" class="bot-chat-messages">
+            <div class="bot-message bot-message-assistant">
+              <div class="bot-message-avatar">
+                <svg class="bot-svg-icon" viewBox="0 0 64 64" aria-hidden="true">
+                  <line class="bot-antenna-stem" x1="32" y1="6" x2="32" y2="16" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                  <circle class="bot-antenna-tip" cx="32" cy="6" r="4" fill="#ffffff"/>
+                  <rect x="7" y="25" width="7" height="18" rx="3.5" fill="#ffffff"/>
+                  <rect x="50" y="25" width="7" height="18" rx="3.5" fill="#ffffff"/>
+                  <rect x="13" y="16" width="38" height="33" rx="13" fill="#181818" stroke="#ffffff" stroke-width="2.6"/>
+                  <g class="bot-face">
+                    <ellipse class="bot-eye bot-eye-left" cx="25" cy="31" rx="3.4" ry="4.2" fill="#ffffff"/>
+                    <ellipse class="bot-eye bot-eye-right" cx="39" cy="31" rx="3.4" ry="4.2" fill="#ffffff"/>
+                    <path class="bot-mouth" d="M25 39 Q32 44 39 39" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="bot-message-content">
+                <strong>Ryzen Bot</strong>
+                <p>Halo, Tuan. Selamat datang di pusat bantuan Generasi 92 RONAS.</p>
+                <p>Silakan pilih salah satu pertanyaan di bawah untuk mendapatkan bantuan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bot-question-area">
+            <div class="bot-question-heading">
+              <span class="eyebrow">PILIH PERTANYAAN</span>
+              <span class="bot-question-caption">Pusat Bantuan</span>
+            </div>
+            <div id="botQuestionList" class="bot-question-list">
+              <button class="bot-question-button" data-bot-question="downloader">Bagaimana cara menggunakan fitur Downloader TikTok?</button>
+              <button class="bot-question-button" data-bot-question="download">Bagaimana cara mengunduh aplikasi?</button>
+              <button class="bot-question-button" data-bot-question="music">Bagaimana cara menggunakan fitur Musik?</button>
+              <button class="bot-question-button" data-bot-question="game">Bagaimana cara membuka Game Center?</button>
+              <button class="bot-question-button" data-bot-question="settings">Bagaimana cara mengganti tema aplikasi?</button>
+              <button class="bot-question-button" data-bot-question="preset">Dimana Preset Alight Motion?</button>
+              <button class="bot-question-button" data-bot-question="admin">Bagaimana cara menghubungi admin?</button>
+            </div>
+          </div>
+
+          <div class="bot-chat-footer">
+            <span>RYZEN BOT</span>
+            <span>RONAS HELP CENTER</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="page-settings" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">PERSONALIZATION</span>
+          <h1>Pengaturan</h1>
+          <p>Sesuaikan tampilan aplikasi sesuai keinginanmu.</p>
+        </div>
+        <div class="settings-card glass">
+          <h2>Tema Aplikasi</h2>
+          <p>Atur warna utama glassmorphism.</p>
+          <label for="themeColor">WARNA TEMA</label>
+          <div class="setting-color-row">
+            <input id="themeColor" type="color" value="#a0a0a0">
+            <span id="themeColorValue">#A0A0A0</span>
+          </div>
+          <label for="blurRange">EFEK BLUR</label>
+          <input id="blurRange" type="range" min="0" max="30" value="16">
+          <span id="blurValue">16px</span>
+          <label for="opacityRange">OPACITY KACA</label>
+          <input id="opacityRange" type="range" min="5" max="40" value="12">
+          <span id="opacityValue">12%</span>
+        </div>
+        <div class="settings-card glass">
+          <h2>Background</h2>
+          <p>Gunakan gambar JPG, JPEG, atau PNG milikmu.</p>
+          <label for="backgroundUpload">UPLOAD BACKGROUND</label>
+          <input id="backgroundUpload" type="file" accept="image/png,image/jpeg">
+          <button id="removeBackground" class="secondary-button" type="button">HAPUS BACKGROUND</button>
+        </div>
+        <div class="settings-card glass">
+          <h2>Font Custom</h2>
+          <p>Upload file font milikmu dengan format TTF, OTF, atau WOFF.</p>
+          <label for="fontUpload">UPLOAD FONT</label>
+          <input id="fontUpload" type="file" accept=".ttf,.otf,.woff,.woff2">
+          <button id="removeFont" class="secondary-button" type="button">RESET FONT</button>
+        </div>
+        <div class="settings-actions">
+          <button id="saveSettings" class="primary-button" type="button">SIMPAN PENGATURAN</button>
+          <button id="resetSettings" class="secondary-button" type="button">RESET SEMUA</button>
+        </div>
+        <div id="settingsFeedback" class="message-box hidden"></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="page-about" class="page">
+        <div class="page-heading">
+          <span class="eyebrow">APPLICATION INFORMATION</span>
+          <h1>Tentang Aplikasi</h1>
+          <p>Mengenal GENERASI 92 RONAS.</p>
+        </div>
+        <div class="about-card glass">
+          <div class="about-logo">92</div>
+          <h2>GENERASI 92 RONAS</h2>
+          <p class="about-version">VERSION 2.0.0</p>
+          <p>Aplikasi digital untuk menyatukan informasi, hiburan, permainan, dan aktivitas Generasi 92.</p>
+          <div class="about-divider"></div>
+          <div class="about-detail"><span>Developer</span><strong>M. Nizar Ali</strong></div>
+          <div class="about-detail"><span>Status</span><strong>Coming Soon</strong></div>
+          <div class="about-detail"><span>Rilis rencana</span><strong>25-12-2026</strong></div>
+          <div class="about-detail"><span>Alamat</span><strong>Mojokerto - Kemlagi - Beratkulon</strong></div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="app-footer">
+        <span>GENERASI 92 RONAS</span>
+        <span>DEVELOPED BY M. NIZAR ALI</span>
+        <span>VERSION 2.0.0</span>
+      </footer>
+
+    </main>
+
+    <!-- FLOATING RYZEN BOT -->
+    <button
+      id="floatingRyzenBot"
+      class="floating-ryzen-bot"
+      type="button"
+      aria-label="Buka chat Ryzen Bot"
+      title="Ryzen Bot - Geser untuk memindahkan"
+    >
+      <span class="floating-bot-avatar">
+        <svg class="bot-svg-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <line class="bot-antenna-stem" x1="32" y1="6" x2="32" y2="16" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <circle class="bot-antenna-tip" cx="32" cy="6" r="4" fill="#ffffff"/>
+          <rect x="7" y="25" width="7" height="18" rx="3.5" fill="#ffffff"/>
+          <rect x="50" y="25" width="7" height="18" rx="3.5" fill="#ffffff"/>
+          <rect x="13" y="16" width="38" height="33" rx="13" fill="#181818" stroke="#ffffff" stroke-width="2.6"/>
+          <g class="bot-face">
+            <ellipse class="bot-eye bot-eye-left" cx="25" cy="31" rx="3.4" ry="4.2" fill="#ffffff"/>
+            <ellipse class="bot-eye bot-eye-right" cx="39" cy="31" rx="3.4" ry="4.2" fill="#ffffff"/>
+            <path class="bot-mouth" d="M25 39 Q32 44 39 39" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </span>
+      <span class="floating-bot-label">Ryzen Bot</span>
+      <span class="floating-bot-status"></span>
+    </button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
 
