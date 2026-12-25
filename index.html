@@ -964,6 +964,21 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    // aplikasi tetap tampil walau chat.js bermasalah
+    window.showGateAfterLoader = function () {
+      document.getElementById("app").classList.remove("hidden");
+      window.syncChatAuthUI();
+    };
+    window.addEventListener("error", function (e) {
+      var box = document.getElementById("chatAuthFeedback");
+      if (box && String(e.filename).indexOf("chat.js") > -1) {
+        box.textContent = "chat.js error baris " + e.lineno + ": " + e.message;
+        box.classList.remove("hidden");
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="chat.js"></script>
 </body>
 </html>
-
