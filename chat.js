@@ -2,7 +2,7 @@
 (() => {
   // ===== ISI 2 BARIS INI (Supabase > tombol Connect) =====
   const SUPABASE_URL = "ISI_PROJECT_URL";
-  const SUPABASE_KEY = "ISI_PUBLISHABLE_KEY";
+  const SUPABASE_KEY = "sb_publishable_VvIAvOg0tjDnZRTPiJWOgw_OQCA5dYl";
   // =======================================================
 
   const siap = SUPABASE_URL.startsWith("https://") && window.supabase;
