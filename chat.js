@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   // ===== ISI 2 BARIS INI (Supabase > tombol Connect) =====
-  const SUPABASE_URL = "ISI_PROJECT_URL";
+  const SUPABASE_URL = "https://utrqxmmfisjbqvazmcjw.supabase.co";
   const SUPABASE_KEY = "sb_publishable_VvIAvOg0tjDnZRTPiJWOgw_OQCA5dYl";
   // =======================================================
 
